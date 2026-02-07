@@ -1,22 +1,19 @@
--- Enable the following language servers
---  Feel free to add/remove any LSPs that you want here. They will automatically be installed.
---
---  Add any additional override configuration in the following tables. They will be passed to
---  the `settings` field of the server config. You must look up that documentation yourself.
---
---  If you want to override the default filetypes that your language server will attach to you can
---  define the property 'filetypes' to the map in question.
+-- Per-server configuration overrides for vim.lsp.config.
+-- nvim-lspconfig provides base configs (cmd, filetypes, root_markers);
+-- these tables are merged on top.
 
 local global_tblgen_compile_commands =
     vim.fs.normalize('~/llvm/llvm-build/tablegen_compile_commands.yml')
 
 return {
     lua_ls = {
-        Lua = {
-            workspace = { checkThirdParty = false },
-            telemetry = { enable = false },
-            diagnostics = {
-                globals = { 'vim' },
+        settings = {
+            Lua = {
+                workspace = { checkThirdParty = false },
+                telemetry = { enable = false },
+                diagnostics = {
+                    globals = { 'vim' },
+                },
             },
         },
     },
@@ -50,8 +47,10 @@ return {
     pyright = {},
 
     rust_analyzer = {
-        diagnostic = {
-            enabled = true,
+        settings = {
+            diagnostic = {
+                enabled = true,
+            },
         },
     },
 
